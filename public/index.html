@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VPS Monitor</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>📊</text></svg>" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">📊</span>
+      <div>
+        <h1>VPS Monitor</h1>
+        <span id="hostInfo" class="sub">menghubungkan…</span>
+      </div>
+    </div>
+    <div class="status">
+      <span id="conn" class="dot off" title="status koneksi"></span>
+      <span id="connText">offline</span>
+      <span id="uptime" class="uptime"></span>
+    </div>
+  </header>
+
+  <main>
+    <!-- KARTU RINGKAS -->
+    <section class="grid stats">
+      <div class="card stat">
+        <div class="stat-head"><span>CPU</span><b id="cpuPct">–</b></div>
+        <div class="bar"><i id="cpuBar" style="width:0%"></i></div>
+        <div class="stat-foot"><span id="cpuCores">–</span></div>
+      </div>
+      <div class="card stat">
+        <div class="stat-head"><span>RAM</span><b id="memPct">–</b></div>
+        <div class="bar"><i id="memBar" style="width:0%"></i></div>
+        <div class="stat-foot"><span id="memDetail">–</span></div>
+      </div>
+      <div class="card stat">
+        <div class="stat-head"><span>Disk</span><b id="diskPct">–</b></div>
+        <div class="bar"><i id="diskBar" style="width:0%"></i></div>
+        <div class="stat-foot"><span id="diskDetail">–</span></div>
+      </div>
+      <div class="card stat">
+        <div class="stat-head"><span>Jaringan</span><b id="netNow">–</b></div>
+        <div class="net-split">
+          <span>▼ <i id="netRx">0</i></span>
+          <span>▲ <i id="netTx">0</i></span>
+        </div>
+        <div class="stat-foot"><span id="netTotal">–</span></div>
+      </div>
+    </section>
+
+    <!-- GRAFIK -->
+    <section class="grid charts">
+      <div class="card">
+        <h2>Penggunaan CPU & RAM (live)</h2>
+        <canvas id="lineChart" height="120"></canvas>
+      </div>
+      <div class="card">
+        <h2>Beban per-core CPU</h2>
+        <div id="cores" class="cores"></div>
+      </div>
+    </section>
+
+    <!-- SALDO / KREDIT -->
+    <section class="card billing" id="billingCard">
+      <div class="billing-head">
+        <h2>💳 Saldo Kredit Google Cloud</h2>
+        <span id="billingSource" class="badge">–</span>
+      </div>
+      <div class="billing-grid">
+        <div class="big">
+          <span class="label">Sisa Saldo</span>
+          <span id="remaining" class="amount">$–</span>
+          <div class="bar big-bar"><i id="creditBar" style="width:0%"></i></div>
+          <span id="creditMeta" class="muted">–</span>
+        </div>
+        <div class="kv-grid">
+          <div class="kv"><span>Total Kredit</span><b id="creditTotal">$–</b></div>
+          <div class="kv"><span>Terpakai</span><b id="spent">$–</b></div>
+          <div class="kv"><span>Pemakaian/hari</span><b id="burn">$–</b></div>
+          <div class="kv"><span>Sisa Waktu</span><b id="daysLeft">–</b></div>
+          <div class="kv"><span>Tarif Mesin</span><b id="rate">–</b></div>
+          <div class="kv"><span>Perkiraan Habis</span><b id="exhaust">–</b></div>
+        </div>
+      </div>
+      <p id="billingNote" class="muted note"></p>
+    </section>
+
+    <!-- PROSES -->
+    <section class="card">
+      <h2>Proses teratas (CPU)</h2>
+      <table id="procTable">
+        <thead><tr><th>PID</th><th>Nama</th><th>CPU %</th><th>RAM %</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <span id="footInfo"></span>
+    <span>VPS Monitor · diperbarui <i id="lastUpdate">–</i></span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

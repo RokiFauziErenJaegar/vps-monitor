@@ -1,0 +1,21 @@
+{
+  "name": "vps-monitor",
+  "version": "1.0.0",
+  "description": "Dashboard pemantau VPS Google Cloud (CPU/RAM/disk/network) + pemantau saldo kredit free trial via BigQuery billing export dengan fallback estimasi.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@google-cloud/bigquery": "^7.9.1",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-basic-auth": "^1.2.1",
+    "systeminformation": "^5.23.5",
+    "ws": "^8.18.0"
+  }
+}
